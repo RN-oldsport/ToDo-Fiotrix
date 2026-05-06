@@ -43,3 +43,12 @@ def put_task(db: db_dependency, updating_data: TaskUpdate, task_id: int = Path(g
     return updated_task_db
 
 
+@router.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+def erase_task(db: db_dependency, task_id: int = Path(gt=0)):
+
+    deleted_task_from_db = crud.delete_task(db, task_id)
+
+    if deleted_task_from_db is None:
+        raise HTTPException(status_code=404, detail="Task not found!")
+
+    return deleted_task_from_db
