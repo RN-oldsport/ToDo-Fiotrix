@@ -8,3 +8,10 @@ class TaskCreate(BaseModel):
     description: Optional[str] = None
     is_completed: Optional[bool] = False
     created_at: datetime = datetime.today()
+
+
+class TaskUpdate(BaseModel):
+    title: Optional[str] = Field(min_length=3, default=None)
+    description: Optional[str] = None
+    is_completed: Optional[bool] = None
+    created_at: Optional[datetime] = None
