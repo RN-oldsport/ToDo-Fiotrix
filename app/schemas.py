@@ -7,11 +7,18 @@ class TaskCreate(BaseModel):
     title: str = Field(min_length=3)
     description: Optional[str] = None
     is_completed: Optional[bool] = False
-    created_at: datetime = datetime.today()
+
+    model_config = {"json_schema_extra": {"example":
+            {
+            "title": "...",
+            "description": "..",
+            "is_completed": "false",
+            }
+        }
+    }
 
 
 class TaskUpdate(BaseModel):
     title: Optional[str] = Field(min_length=3, default=None)
     description: Optional[str] = None
     is_completed: Optional[bool] = None
-    created_at: Optional[datetime] = None
