@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import Session
 
-import config
+import app.config as config
 
 
 engine = create_engine(config.SQLALCHEMY_DB_URL)
