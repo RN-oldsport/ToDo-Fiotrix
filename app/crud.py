@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app import models
-from app.schemas import TaskCreate
+from app.schemas import TaskCreate, TaskUpdate
 
 
 def get_all(db: Session):
@@ -22,14 +22,15 @@ def post_task(db: Session, creation_data: TaskCreate):
     return new_db_task
 
 
-def update_task(db: Session, task_id: int, updating_data: TaskCreate):
+def update_task(db: Session, task_id: int, updating_data: TaskUpdate):
 
     db_task_to_be_updated = get_task_by_id(db, task_id)
     if db_task_to_be_updated is None:
         return None
-    # Do we need a TaskUpdate? cause now it's only possible to give all fields mean updating
 
-    for key, value in updating_data.model_dump().items():
+    updating_data_dict = updating_data.model_dump(exclude_none=True)
+
+    for key, value in updating_data_dict.items():
         setattr(db_task_to_be_updated, key, value)
 
     db.add(db_task_to_be_updated)
