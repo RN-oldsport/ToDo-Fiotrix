@@ -27,9 +27,7 @@ def read_task_by_id(db: db_dependency, task_id: int = Path(gt=0)):
 @router.post("/tasks", status_code=status.HTTP_201_CREATED)
 def create_task(db: db_dependency, creation_data: TaskCreate):
 
-    create_task_db = crud.post_task(db, creation_data)
-
-    return create_task_db
+    crud.post_task(db, creation_data)
 
 
 @router.put("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -40,8 +38,6 @@ def put_task(db: db_dependency, updating_data: TaskUpdate, task_id: int = Path(g
     if updated_task_db is None:
         raise HTTPException(status_code=404, detail="Task not found!")
 
-    return updated_task_db
-
 
 @router.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
 def erase_task(db: db_dependency, task_id: int = Path(gt=0)):
@@ -50,5 +46,3 @@ def erase_task(db: db_dependency, task_id: int = Path(gt=0)):
 
     if deleted_task_from_db is None:
         raise HTTPException(status_code=404, detail="Task not found!")
-
-    return deleted_task_from_db
