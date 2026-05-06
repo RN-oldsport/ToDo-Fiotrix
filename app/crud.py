@@ -10,6 +10,7 @@ def get_all(db: Session):
 
 def get_task_by_id(db: Session, task_id: int):
     task = db.query(models.Task).filter(models.Task.id == task_id).first()
+    # Why is the warning?!
     return task
 
 
@@ -22,7 +23,7 @@ def post_task(db: Session, creation_data: TaskCreate):
     return new_db_task
 
 
-def update_task(db: Session, task_id: int, updating_data: TaskUpdate):
+def update_task(db: Session, updating_data: TaskUpdate,  task_id: int):
 
     db_task_to_be_updated = get_task_by_id(db, task_id)
     if db_task_to_be_updated is None:
