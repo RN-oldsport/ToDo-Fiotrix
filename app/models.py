@@ -12,6 +12,6 @@ class Task(Base):
     title = Column(String, nullable=False)
     description = Column(String, nullable=True)
     is_completed = Column(Boolean, default=False)
-    created_at = Column(DateTime, default=datetime.datetime)
+    created_at = Column(DateTime, default=datetime.datetime.now)
 
-    # Is default=datetime.datetime okay?
+    # Is default=datetime.datetime.now okay?
