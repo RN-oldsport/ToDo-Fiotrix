@@ -1,0 +1,1 @@
+SQLALCHEMY_DB_URL = "postgresql://RN:1111@LocalHost:5432/tasks"
